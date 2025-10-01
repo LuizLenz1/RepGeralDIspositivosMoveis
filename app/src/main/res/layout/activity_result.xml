@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ResultActivity">
+
+    <TextView
+        android:id="@+id/textView1"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_marginBottom="32dp"
+        android:background="#3D246A"
+        android:gravity="center_vertical"
+        android:text="Calculo IMC"
+        android:textColor="#F2F0F0"
+        android:textSize="20sp"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/textView10"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24px"
+        android:padding="24px"
+        android:text="Nome:             Joelinton Rato" />
+
+    <TextView
+        android:id="@+id/textView_Altura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24px"
+        android:padding="24px"
+        android:text="Altura:" />
+
+    <TextView
+        android:id="@+id/textView_peso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24px"
+        android:padding="24px"
+        android:text="Peso:" />
+
+    <TextView
+        android:id="@+id/textView_IMC"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24px"
+        android:gravity="center_horizontal|center_vertical"
+        android:text="IMC: " />
+
+    <ImageView
+        android:id="@+id/imageView_result"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24px"
+        app:srcCompat="@drawable/normal" />
+
+</LinearLayout>
