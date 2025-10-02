@@ -14,7 +14,9 @@ public class MainActivity extends AppCompatActivity {
 
     EditText editText_altura;
     EditText editText_peso;
+    EditText editText_Nome;
     Button botao_Calcular;
+
 
 
     @Override
@@ -25,6 +27,7 @@ public class MainActivity extends AppCompatActivity {
 
         editText_altura = findViewById(R.id.editText_altura);
         editText_peso = findViewById(R.id.editText_peso);
+        editText_Nome = findViewById(R.id.editTextName);
         botao_Calcular = findViewById(R.id.botao_Calcular);
 
        botao_Calcular.setOnClickListener(new View.OnClickListener(){
@@ -40,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
         String alturaStr = editText_altura.getText().toString();
         String pesoStr = editText_peso.getText().toString();
-
+        String nome = editText_Nome.getText().toString();
         float peso = Float.parseFloat(pesoStr);
         float altura = Float.parseFloat(alturaStr);
 
@@ -52,6 +55,7 @@ public class MainActivity extends AppCompatActivity {
         bundle.putFloat("imc", imc);
         bundle.putFloat("peso", peso);
         bundle.putFloat("altura", altura);
+        bundle.putString("nome", nome);
         intent.putExtras(bundle);
         startActivity(intent);
 
