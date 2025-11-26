@@ -17,7 +17,12 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
 
     SensorManager mSensorManager;
     Sensor mSensorLight;
+    Sensor mSensorPressure;
+    TextView mTvSensorPressure;
     TextView mTvSensorLight;
+
+
+
 
 
     @Override
@@ -27,12 +32,15 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         setContentView(R.layout.activity_main);
 
         mTvSensorLight = findViewById(R.id.Tv_SensorLight);
+        mTvSensorPressure = findViewById(R.id.Tv_SensorPressure);
 
         mSensorManager = (SensorManager) getSystemService(getApplicationContext().SENSOR_SERVICE);
 
         mSensorLight = mSensorManager.getDefaultSensor(Sensor.TYPE_LIGHT);
+        mSensorPressure = mSensorManager.getDefaultSensor(Sensor.TYPE_PRESSURE);
 
         mSensorManager.registerListener(this, mSensorLight, SensorManager.SENSOR_DELAY_NORMAL);
+        mSensorManager.registerListener(this, mSensorPressure, SensorManager.SENSOR_DELAY_NORMAL);
 
     }
 
@@ -47,8 +55,16 @@ public class MainActivity extends AppCompatActivity implements SensorEventListen
         int SensorType = event.sensor.getType();
         // descobre o tipo do sensor, recomendado para quando tem mais de um sensor em uso.
 
-        float currentValues = event.values[0];
-        mTvSensorLight.setText(Float.toString(currentValues));
+        if(SensorType == 6){
+            float currentValues = event.values[0];
+            mTvSensorPressure.setText(Float.toString(currentValues));
+
+        }else if(SensorType == 5){
+            float currentValues = event.values[0];
+            mTvSensorLight.setText(Float.toString(currentValues));
+
+        }
+
     }
 
 
