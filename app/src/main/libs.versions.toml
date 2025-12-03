@@ -1,0 +1,11 @@
+toml
+[versions]
+colorpickerview = "2.3.0"
+# ... outras versões
+
+[libraries]colorpickerview = { group = "com.github.skydoves", name = "colorpickerview", version.ref = "colorpickerview" }
+# ... outras bibliotecas
+
+[plugins]
+# ...
+    
